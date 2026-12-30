@@ -138,7 +138,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <div class="story">
 <div><h3>The problem</h3><p>An ECG is cheap to record, but it takes an expert to read, so labelled recordings are expensive. Many models also expect all 12 leads, and can get worse at a hospital they were not trained on.</p></div>
 <div><h3>The approach</h3><p>A transformer with 2.3 million parameters reads each lead in half-second pieces, so any set of leads works. It first learns without labels: 75% of the ECG is hidden, and it learns to redraw it. Then it learns the findings from labelled ECGs.</p></div>
-<div><h3>The results</h3><p>Learning without labels first raised the score from 0.902 to 0.923, and from 0.770 to 0.834 when only 1% of the labels were used. The final model is 2.8 MB and takes about 10 ms per ECG on 2 CPU threads.</p></div>
+<div><h3>The results</h3><p>Learning without labels first raised the score from 0.902 to 0.923, and from 0.770 to 0.834 when only 1% of the labels were used. Quantization then cut the model from 10.2 MB to 2.8 MB at the same score.</p></div>
 <div><h3>The limits</h3><p>At the second hospital, atrial fibrillation fell from 0.977 to 0.910 and left bundle branch block from 0.994 to 0.791. The heart attack alert caught 91% of men but 86% of women. One-lead tests used hospital recordings, not real smartwatches.</p></div>
 </div>
 <div class="story">
