@@ -45,10 +45,7 @@ nav a:first-child{font-weight:800;margin-right:auto}
 .lead p+p{margin-top:14px}
 .bug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,4vw,56px);margin-top:20px;align-items:start}
 .bug figcaption{margin-top:12px;max-width:56ch}
-.map{position:relative;background:#cdcdcd;border-radius:6px;overflow:hidden}.map img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.map span{position:absolute;left:73%;top:58%;color:#101828;font-size:15px;line-height:1.25;font-weight:700;background:#fff;padding:5px 9px;border-radius:4px}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.side{display:block;width:100%;border-radius:6px;background:light-dark(#e8eefb,#1a2130)}.side text{font:700 17px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.clips{margin-top:36px}.clips video{display:block;width:100%;height:auto;border-radius:6px;background:#b8b8b8}
 h3.gap{margin-top:clamp(40px,5vw,64px)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,3vw,44px);margin-top:20px}
 .steps li{border-top:3px solid var(--mark);padding-top:12px}.steps b{display:block;font-size:18px}.steps span{color:var(--soft);font-size:16px}
@@ -71,6 +68,9 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 
 .jobs{margin-top:32px;border-bottom:1px solid var(--line)}.jobs>li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:12px clamp(20px,4vw,56px);padding:28px 0;border-top:1px solid var(--line)}
 .jobs h4{margin:0;font-size:18px}.jobs h4+ul{margin:8px 0 22px}.jobs li ul li{position:relative;padding:3px 0 3px 20px;max-width:68ch}.jobs li ul li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:3px;background:var(--mark)}.jobs li ul:last-child{margin-bottom:0}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(20px,3vw,44px);margin:16px 0 20px}.topics>div{border-top:3px solid var(--mark);padding-top:10px}.topics dt{font-weight:700}.topics dd{color:var(--soft);font-size:16px;margin-top:4px}
+.jobs .also{margin:0 0 30px}.jobs h4+.also{margin:6px 0 0}.jobs .topics+h4{margin-top:30px}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px);margin-top:44px;padding-top:32px;border-top:1px solid #ffffff40}.story p{margin-top:8px}.story table{margin-top:10px;font-size:16px;font-variant-numeric:normal}.story th,.story td{border-color:#ffffff40}.story th:nth-child(n+2),.story td{text-align:right}.story tbody th{font-weight:500}.story .note{font-size:15px}
 .deep{background:#0b2f7a;color:#fff}.deep .btn{color:#fff}.deep .btn.full,.deep .btn:hover{color:#0b2f7a}.deep p{color:#dbe6ff}#ecg{display:block;width:100%;height:clamp(110px,15vw,190px);margin:28px 0 8px}.deep small{color:#dbe6ff}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,4vw,56px);margin-top:36px}.figs strong{display:block;font-size:clamp(38px,5vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.02em}.figs p{margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px);margin-top:28px}.two>div{border-top:3px solid var(--mark);padding-top:14px}.two p{margin:8px 0}
@@ -81,7 +81,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 .contact ul{font-size:18px}.contact li{padding:11px 0;border-top:1px solid #ffffff59;overflow-wrap:anywhere}.contact li b{display:block;font-size:15px;font-weight:500}
 #said{min-height:24px;margin-top:10px;font-size:15px}
 @media(max-width:900px){.hero,.lead,.bug,.find,.contact{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.pts{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.hero p{margin:14px 0 20px}}
-@media(max-width:600px){.d,.ax{grid-template-columns:40px minmax(0,1fr) 46px;gap:6px}.ax span:nth-child(even){display:none}.map span{left:64%;white-space:nowrap}.jobs>li,.figs,.two{grid-template-columns:minmax(0,1fr)}nav{gap:0 14px}nav a{font-size:16px}nav a:first-child{width:100%}.steps,.tools{grid-template-columns:minmax(0,1fr)}.cert li{grid-template-columns:minmax(0,1fr)}.cert time{text-align:left}.hero p{font-size:18px}table{font-size:14px}}
+@media(max-width:600px){.d,.ax{grid-template-columns:40px minmax(0,1fr) 46px;gap:6px}.ax span:nth-child(even){display:none}.jobs>li,.figs,.two,.topics,.story{grid-template-columns:minmax(0,1fr)}nav{gap:0 14px}nav a{font-size:16px}nav a:first-child{width:100%}.steps,.tools{grid-template-columns:minmax(0,1fr)}.cert li{grid-template-columns:minmax(0,1fr)}.cert time{text-align:left}.hero p{font-size:18px}table{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -96,7 +96,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 </div>
 <div>
 <canvas id="room" role="img" aria-label="Drawing of a blue two-wheeled robot in a walled room, with orange LiDAR beams reaching the walls. White floor is the area it has scanned."></canvas>
-<div class="cap"><button class="btn" id="go" type="button">Send the robot</button><p>Or click the floor. White is floor the LiDAR has seen, starting from a map saved in my robotics project. This is a drawing in your browser, to the scale of that simulation.</p></div>
+<img id="oldmap" src="data:image/png;base64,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" alt="" width="196" height="156" hidden>
+<div class="cap"><button class="btn" id="go" type="button">Send the robot</button><p>Or click the floor. White is floor the LiDAR has seen, starting from an early map saved in my robotics project. This is a drawing in your browser, to the scale of that simulation.</p></div>
 </div>
 </div>
 </header>
@@ -106,27 +107,44 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <h2>Experience</h2>
 <ul class="jobs">
 <li><div><h3>Rashdan Information Technology</h3><p>Software Engineering Intern, Cairo</p><p class="soft">July 2026 to present</p></div>
-<div><h4><a href="https://risedu.co">Rise</a>, a live online education platform</h4><ul>
-<li>Built admin dashboard pages for users, subjects, promo codes, classes and content.</li>
-<li>Developed lesson bundles, credit refunds with an admin approval queue, and automated email notifications.</li>
-<li>Developed a promo code engine for single-use and bulk codes.</li>
-<li>Added soft delete and restore, with rules that block unsafe deletions.</li>
-<li>Extended the SQL Server database with migration scripts and wrote automated tests with MSTest.</li></ul>
-<h4><a href="https://mediclabs.net">MedicLabs</a>, a new system for a working medical laboratory</h4><ul>
-<li>Built the result-entry form, which generates its fields from the database and shows normal ranges by age and sex.</li>
-<li>Built the printable PDF report that patients receive.</li></ul>
-<h4>Worked with</h4><p class="soft">C#, ASP.NET, Entity Framework 6, LINQ, SQL Server, jQuery</p></div></li>
-<li><div><h3>Commercial International Bank (CIB)</h3><p>Summer Intern, Egypt</p><p class="soft">July 2026</p></div><div><p>Completed a program covering generative AI, machine learning, cybersecurity, retail banking and sustainable finance.</p></div></li>
+<div><h4><a href="https://risedu.co">Rise</a>, a live online education platform</h4>
+<dl class="topics">
+<div><dt>Refund approval workflow</dt><dd>Every credit refund waits in an admin approval queue before it goes through. I also built automated email notifications.</dd></div>
+<div><dt>Soft delete and restore</dt><dd>Accounts, subjects and products are marked as deleted, not erased, so their history stays. Rules block unsafe deletions, and admins can restore a record.</dd></div>
+<div><dt>Promo codes and lesson bundles</dt><dd>Codes can be single-use or created in bulk, and lessons can be sold together as a bundle.</dd></div>
+<div><dt>Time zones through a REST API</dt><dd>The platform detects each user's time zone, so dates and times can be shown in local time.</dd></div>
+<div><dt>Database changes with migrations</dt><dd>I extended the SQL Server schema with migration scripts, using Entity Framework 6 and LINQ in a layered architecture.</dd></div>
+<div><dt>Automated testing</dt><dd>I wrote unit and integration tests with MSTest, and did functional and non-functional testing.</dd></div>
+</dl>
+<p class="soft also">I also improved the dispute pages with attachments and local times, and built admin pages for users, subjects and site content.</p>
+<h4><a href="https://mediclabs.net">MedicLabs</a>, a new system for a working medical laboratory</h4>
+<p class="also">I helped build a system for entering test results and producing reports.</p>
+<dl class="topics">
+<div><dt>One form for 250+ medical tests</dt><dd>The database stores each test's fields, units and ranges, and the page builds the form from them. A new test needs new data, not new code.</dd></div>
+<div><dt>Medical logic and reports</dt><dd>Normal ranges change with age and sex, antibiotic sensitivity has its own results, and each result can become a printable PDF report.</dd></div>
+</dl>
+<h4>Worked with</h4><p class="soft">C#, .NET Framework, ASP.NET Web Forms, Entity Framework 6, LINQ, SQL Server, JavaScript, jQuery, MSTest, Git and code reviews</p></div></li>
+<li><div><h3>Commercial International Bank (CIB)</h3><p>Summer Intern, Egypt</p><p class="soft">July 2026</p></div><div><p>Completed a program covering retail banking, AI and machine learning, cybersecurity and sustainable finance (ESG), and a generative AI training with a certificate of attendance.</p></div></li>
 </ul></div></section>
 
 <section class="band deep" id="projects"><div class="in">
 <h2>Nabda checks an ECG for signs of heart problems</h2>
 <svg id="ecg" role="img" aria-label="Drawn example of a heartbeat trace"></svg>
 <small>A drawn example of a heartbeat trace, not patient data.</small>
-<p style="margin-top:24px">The model is a transformer, pre-trained on ECGs that had no labels. It checks 13 ECG labels and can work from a single lead. I built it alone, in Python with PyTorch, ONNX and FastAPI, in December 2026. With all 12 leads, a CNN I trained for comparison scored slightly higher (0.930). The transformer does better when leads are missing.</p>
+<p style="margin-top:24px">Nabda is a personal project from December 2026. It reads a 10-second ECG and checks it for 13 findings, with a hospital's 12 leads or with just one. It uses Python, PyTorch, ONNX and FastAPI, and it also runs fully in the browser.</p>
 <p style="margin-top:14px">For research and teaching only. It is not a medical device.</p>
 <div class="row" style="margin-top:22px"><a class="btn full" href="nabda/">Try it in your browser</a><a class="btn" href="https://github.com/ibrahimgamal765lt/Nabda-ECG">See the code</a></div>
 <div class="figs"><div><strong>0.923</strong><p>mean AUROC over 5 diagnostic groups, where 1 is perfect and 0.5 is guessing</p></div><div><strong>1,904</strong><p>patients in that test, none of them seen in training</p></div><div><strong>43,655</strong><p>ECGs from a second hospital, in China. Most findings held up there, and two scored clearly lower</p></div></div>
+<div class="story">
+<div><h3>The problem</h3><p>An ECG is cheap to record, but it takes an expert to read, so labelled recordings are expensive. Many models also expect all 12 leads, and can get worse at a hospital they were not trained on.</p></div>
+<div><h3>The approach</h3><p>A transformer with 2.3 million parameters reads each lead in half-second pieces, so any set of leads works. It first learns without labels: 75% of the ECG is hidden, and it learns to redraw it. Then it learns the findings from labelled ECGs.</p></div>
+<div><h3>The results</h3><p>Learning without labels first raised the score from 0.902 to 0.923, and from 0.770 to 0.834 when only 1% of the labels were used. The final model is 2.8 MB and takes about 10 ms per ECG on 2 CPU threads.</p></div>
+<div><h3>The limits</h3><p>At the second hospital, atrial fibrillation fell from 0.977 to 0.910 and left bundle branch block from 0.994 to 0.791. The heart attack alert caught 91% of men but 86% of women. One-lead tests used hospital recordings, not real smartwatches.</p></div>
+</div>
+<div class="story">
+<div><h3>Fewer leads is where it wins</h3><table><thead><tr><th scope="col">Mean AUROC</th><th scope="col">12 leads</th><th scope="col">2 leads</th><th scope="col">1 lead</th></tr></thead><tbody><tr><th scope="row">Nabda</th><td>0.923</td><td><b>0.878</b></td><td><b>0.827</b></td></tr><tr><th scope="row">CNN, for comparison</th><td><b>0.928</b></td><td>0.837</td><td>0.691</td></tr></tbody></table><p class="note">Both were trained with missing leads. A CNN trained on all 12 leads scored 0.930 with 12 and 0.652 with one.</p></div>
+<div><h3>The bug that stopped it learning</h3><p>At first the pre-training got stuck at a loss of 0.247, when simply drawing a flat line scores 0.287. Giving each lead its own input layer, and making attention prefer nearby moments at the start, brought the loss down to 0.056.</p></div>
+</div>
 </div></section>
 
 <section class="band" id="study"><div class="in">
@@ -153,38 +171,29 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 </div></section>
 
 <section class="band study" id="robot"><div class="in">
-<h2>A simulated robot that maps a room, then finds its way around it</h2>
+<h2>A simulated robot that maps a room, then drives around what's in the way</h2>
 <div class="lead">
-<div><p>I was the sole developer in a five-member team for our Introduction to Robotics course, Fall 2026. The robot starts in a room it knows nothing about, builds a map from its LiDAR, works out where it is on that map, and plans a path to the goal you give it.</p></div>
-<div><p class="soft">It runs in simulation only, on ROS 2 Jazzy and Gazebo Harmonic. Mapping and navigation are both set up, and the navigation controller still needs tuning.</p></div>
+<div><p>I was the sole developer in a five-member team for our Introduction to Robotics course, Fall 2026. The robot maps a room with its LiDAR, works out where it is on that map, plans a path to the goal you give it, and avoids obstacles on the way.</p></div>
+<div><p class="soft">It runs in simulation only, on ROS 2 Jazzy and Gazebo Harmonic. It has not run on a real robot.</p></div>
 </div>
-
-<h3 class="gap">The camera was blocking the LiDAR</h3>
-<p style="margin-top:8px">Every scan showed an obstacle 0.6 m ahead that wasn't in the room. It was the robot's own camera, sitting in the path of the beam. I moved the scan plane to the top of the LiDAR housing, which cleared it, without changing the robot's shape.</p>
-<div class="bug">
-<figure><div class="map"><img src="data:image/png;base64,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" width="196" height="156" alt="Occupancy map saved by the robot: a white star of scanned floor around the centre, with a grey wedge missing on the right."><svg viewBox="0 0 196 156" aria-hidden="true"><path d="M150 90L139 82" stroke="#101828" stroke-width="1"/><circle cx="138" cy="80.500" r="1.800" fill="#ff730d"/></svg><span>Blind wedge</span></div><figcaption>A map the robot saved. White is free floor, grey is unknown. The grey wedge begins where the camera sits.</figcaption></figure>
-<figure><svg class="side" viewBox="0 0 490 389" role="img" aria-label="Side view of the robot's top. A beam at 0.30 metres hits the camera. A beam at 0.38 metres passes over it.">
-<circle cx="275" cy="330" r="62" fill="#2e2e33"/><circle cx="275" cy="330" r="22" fill="#77777f"/>
-<path d="M0 205H362V330H0Z" fill="#1a59d9"/><path d="M0 205H362V213H0Z" fill="#5688ee"/><circle cx="275" cy="330" r="62" fill="#2e2e33"/><circle cx="275" cy="330" r="22" fill="#77777f"/>
-<rect x="62" y="173" width="100" height="40" rx="3" fill="#ff730d"/><rect x="62" y="173" width="100" height="7" rx="3" fill="#ffa15c"/>
-<ellipse cx="287" cy="193" rx="25" ry="12.500" fill="#1aa633"/>
-<path d="M162 193H260" stroke="#d92d20" stroke-width="3" stroke-dasharray="7 5"/><path d="M256 187l10 12m0-12l-10 12" stroke="#d92d20" stroke-width="3"/>
-<path d="M162 173.500H490" stroke="#ff730d" stroke-width="3"/>
-<text x="74" y="156">LiDAR</text><text x="256" y="156">Camera</text><path d="M287 162V178" stroke="var(--ink)" stroke-width="1.500"/>
-<text x="20" y="40">Solid: scan at 0.38 m clears the camera</text><text x="20" y="66">Dashed: scan at 0.30 m hits it</text>
-</svg><figcaption>The top of the robot from the side. Heights are measured from the centre of the chassis, and the camera's top is at 0.35 m.</figcaption></figure>
+<div class="bug clips">
+<figure><video src="robot-course.mp4" poster="robot-course.jpg" width="960" height="690" muted loop playsinline controls preload="metadata" aria-label="The blue robot drives between walls and boxes in a simulated room"></video><figcaption>The obstacle course. Recorded from the simulator and sped up.</figcaption></figure>
+<figure><video src="robot-box.mp4" poster="robot-box.jpg" width="960" height="690" muted loop playsinline controls preload="metadata" aria-label="A box is dropped in front of the robot, and the robot drives around it"></video><figcaption>A box that is not on the map is dropped in its path, and it drives around it.</figcaption></figure>
 </div>
+<dl class="specs"><div><dt>Test goals reached</dt><dd>10 of 10</dd></div><div><dt>Collisions</dt><dd>None</dd></div><div><dt>Distance from the goal</dt><dd>0.05 to 0.16 m</dd></div><div><dt>Robot size</dt><dd>2.0 × 1.3 m</dd></div></dl>
 
 <h3 class="gap">How the parts connect</h3>
 <ol class="steps">
-<li><b>Gazebo Harmonic</b><span>Simulates the robot, its LiDAR and a 10 × 8 m walled room.</span></li>
-<li><b>ros_gz_bridge</b><span>Passes scans, odometry and velocity commands between Gazebo and ROS 2.</span></li>
-<li><b>robot_localization</b><span>Filters the wheel odometry with an Extended Kalman Filter.</span></li>
-<li><b>slam_toolbox</b><span>Builds a 2D occupancy grid from the LiDAR scans.</span></li>
-<li><b>AMCL</b><span>Estimates where the robot is on the saved map.</span></li>
-<li><b>Nav2</b><span>Plans with NavFn, then follows the path with the DWB controller and costmaps.</span></li>
+<li><b>Gazebo Harmonic</b><span>Simulates the robot, its 360° LiDAR and the rooms it drives in.</span></li>
+<li><b>Extended Kalman filter</b><span>Estimates motion: speed from the wheels, turning from the gyro.</span></li>
+<li><b>SLAM Toolbox</b><span>Builds a 2D map of the room from the LiDAR scans.</span></li>
+<li><b>AMCL</b><span>Finds the robot on the saved map with a particle filter.</span></li>
+<li><b>Nav2 planner and controller</b><span>A State Lattice planner checks the robot's full outline, and Regulated Pure Pursuit follows the path.</span></li>
+<li><b>Behaviour tree</b><span>Decides when to plan again and how to recover when the robot is stuck.</span></li>
 </ol>
-<dl class="specs"><div><dt>Chassis</dt><dd>2.0 × 1.0 × 0.5 m</dd></div><div><dt>Drive</dt><dd>Two wheels and a caster</dd></div><div><dt>LiDAR</dt><dd>720 samples at 10 Hz</dd></div><div><dt>Range</dt><dd>0.12 to 12 m, all around</dd></div></dl>
+
+<h3 class="gap">The planner forgot about the robot's tail</h3>
+<p style="margin-top:8px">The drive wheels sit near the front, so the tail swings wide when the robot turns on the spot. The first planner only checked a circle around the wheels. The State Lattice planner checks the whole rectangle at every step, so the path leaves room for the tail.</p>
 </div></section>
 
 <section class="band study" id="more"><div class="in">
@@ -203,7 +212,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 <li><h3>Huawei ICT Academy</h3><div><b>HCIA-AI V4.0 course</b><p>Course and course exam completed.</p></div><time datetime="2026-05-07">May 2026</time></li>
 </ul>
 <h3 class="gap">Skills</h3>
-<div class="tools"><div><b>Software</b><p class="soft">C#, C++, JavaScript, SQL, ASP.NET Web Forms, Entity Framework 6, LINQ, SQL Server, REST APIs, MSTest, Git, Jira</p></div><div><b>Machine learning</b><p class="soft">Python, PyTorch, scikit-learn, XGBoost, ONNX, FastAPI, pandas, NumPy, SciPy, Matplotlib</p></div><div><b>Robotics and systems</b><p class="soft">ROS 2, Nav2, slam_toolbox, Gazebo, Linux, Bash</p></div></div>
+<div class="tools"><div><b>Software</b><p class="soft">C#, C++, JavaScript, SQL, .NET Framework, ASP.NET Web Forms, Entity Framework 6, LINQ, SQL Server, REST APIs, MSTest, Git, Jira</p></div><div><b>Machine learning</b><p class="soft">Python, PyTorch, scikit-learn, XGBoost, ONNX, FastAPI, pandas, NumPy, SciPy, Matplotlib</p></div><div><b>Robotics and systems</b><p class="soft">ROS 2, Nav2, SLAM Toolbox, Gazebo, Linux, Bash</p></div></div>
 <p class="soft" style="margin-top:24px">I speak Arabic (native) and English (B2).</p>
 </div></section>
 </main>
@@ -319,13 +328,14 @@ $('go').addEventListener('click',()=>{const s=stops[at++%4];send(...s)});
 
 const fit=()=>{W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;S=Math.min(W/12.95,H/8.7);draw()};
 const ro=new ResizeObserver(fit);ro.observe(cv);
-const m=document.querySelector('.map img'),start=()=>{
+const m=$('oldmap'),start=()=>{
   const t=document.createElement('canvas');t.width=196;t.height=156;const g=t.getContext('2d');g.drawImage(m,0,0);
   const d=g.getImageData(0,0,196,156);for(let n=0;n<d.data.length;n+=4){const free=d.data[n]>240;d.data[n]=244;d.data[n+1]=247;d.data[n+2]=255;d.data[n+3]=free?255:0}
   g.putImageData(d,0,0);f.drawImage(t,2,2);draw();
   if(!still)setTimeout(()=>{if(!goal)send(-2,1.5)},1200)};
 m.complete&&m.naturalWidth?start():m.addEventListener('load',start,{once:true});
 }
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const o=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});document.querySelectorAll('video').forEach(v=>o.observe(v))}
 </script>
 </body>
 </html>
