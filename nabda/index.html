@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nabda ECG reader</title>
+<meta name="description" content="Nabda reads a 10-second ECG in your browser and checks it for 13 heart findings. For research and teaching only.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160d0e);--ink:light-dark(#1b1012,#f7e9e6);--soft:light-dark(#6a5558,#c0a5a3);--paper:light-dark(#ffe6e2,#271416);--fine:light-dark(#f8cdc7,#3a1e20);--grid:light-dark(#ec9f97,#5e2f31);--red:light-dark(#b80f2e,#ff7a88);--why:light-dark(#0b4f8a,#6db7f5);--track:light-dark(#f3e4e1,#33201f);--on:light-dark(#fff,#1b1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(16px,calc((100vw - 1240px)/2),4vw)}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 14px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft);font-size:15px}
+.paper{background:var(--paper);padding-block:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row+.row{margin-top:10px}
+button,select,.file{font:500 15px/1.2 "IBM Plex Sans",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--red);background:var(--bg);color:var(--ink);cursor:pointer}
+select{font-size:16px;max-width:100%}
+button[aria-pressed=true]{background:var(--red);color:var(--on)}
+:focus-visible,.file:focus-within{outline:3px solid var(--why);outline-offset:2px}
+.file{display:inline-flex;align-items:center}.file input{position:absolute;opacity:0;width:1px;height:1px}
+.scroll{overflow-x:auto}
+#ecg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:16px;grid-auto-flow:column;grid-template-rows:repeat(6,auto)}
+#ecg.one{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+.lead{position:relative;aspect-ratio:50/7;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:2% calc(100%/7)}
+.one .lead{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--fine) 1px,transparent 1px),linear-gradient(90deg,var(--fine) 1px,transparent 1px);background-size:2% calc(100%/7),2% calc(100%/7),.4% calc(100%/35),.4% calc(100%/35)}
+.lead svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lead polyline{fill:none;stroke:var(--ink);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lead rect{fill:var(--why)}
+.lead b{position:absolute;left:4px;top:1px;font-size:14px;font-weight:600;background:var(--paper);padding:0 4px;line-height:1.3}
+@media(max-width:760px){#ecg,#ecg.one{display:block;width:680px}}
+.res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 34% 52px;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:6px;background:none;text-align:start;font-weight:400;font-size:16px}
+.f[aria-pressed=true]{background:var(--track);color:var(--ink)}
+.f.hit span:first-child{font-weight:600}
+.bar{position:relative;height:12px;background:var(--track);border-radius:0 4px 4px 0}.f[aria-pressed=true] .bar{background:var(--bg)}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:0 4px 4px 0}.hit .bar i{background:var(--red)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.f em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+#verdict{font-size:20px;line-height:1.35;font-weight:500;min-height:2.7em}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 32px;margin:0}
+.big dt{font-size:38px;font-weight:600;line-height:1.1;color:var(--red)}.big dd{margin:4px 0 0;font-size:15px}
+.big div{display:flex;flex-direction:column}
+footer{background:var(--paper)}a{color:var(--red)}
+</style></head><body>
+<header class="band"><h1>Nabda reads heartbeats</h1>
+<p>Pick a real ECG and a small transformer network checks it for 13 heart findings. It runs on your own device, so no recording is sent anywhere. <b>For research and teaching only. It can't diagnose anyone.</b></p></header>
+<section class="paper band" aria-label="ECG">
+<div class="row"><select id="sample" aria-label="Choose a recording"></select>
+<button id="m12" aria-pressed="true">All 12 leads</button><button id="m1" aria-pressed="false">Smartwatch (lead I)</button>
+<button id="why" aria-pressed="true">Show why</button></div>
+<div class="scroll"><div id="ecg"></div></div>
+<p class="soft" id="cap" style="margin:12px 0 0;max-width:none">Loading the network…</p></section>
+<section class="band res"><div><h2>What the network sees</h2><div id="list"></div>
+<p class="soft" style="margin-top:12px">The upright line is the alert level. It was set to catch about 90% of patients who have the finding, so false alarms are expected. Tap a finding to see which parts of the ECG raised its score, in blue.</p></div>
+<div><h2>Result</h2><p id="verdict" aria-live="polite">Reading…</p><p id="truth"></p><p class="soft" id="note"></p>
+<h2 style="margin-top:28px">Use your own file</h2><p class="soft">A CSV file with lead names in the first row (I, II, V1 to V6, or only I), values in millivolts, and at least 10 seconds.</p>
+<div class="row"><select id="fs" aria-label="Samples per second"><option>100</option><option>250</option><option selected>500</option><option>1000</option></select><span>samples per second</span><label class="file">Choose CSV<input id="csv" type="file" accept=".csv,text/csv"></label></div></div></section>
+<section class="band" id="how"><h2 id="mh"></h2><dl class="big" id="metrics"></dl></section>
+<footer class="band"><p class="soft" style="max-width:none;margin:0">Recordings: <a href="https://physionet.org/content/ptb-xl/1.0.3/">PTB-XL 1.0.3</a> by Wagner et al., CC BY 4.0, test patients only, converted to 8 leads. The examples were picked from recordings the network reads correctly, plus one mistake, so they look better than its average. The other four leads are calculated from I and II. Second hospital data: <a href="https://physionet.org/content/ecg-arrhythmia/1.0.0/">Chapman, Shaoxing and Ningbo ECG database</a> by Zheng et al., CC BY 4.0.</p></footer>
+<script>
+{
+const $ = i => document.getElementById(i), LEADS = ['I','II','V1','V2','V3','V4','V5','V6'];
+let cfg, samples = [], sig = null, info = {}, mode = 12, why = true, pick = null, res = null, job = 0, worker;
+
+const own = () => mode === 1 ? [0] : info.leads;
+function rows() {                       // the 8 stored leads plus the 4 that follow from I and II
+  const s = Object.fromEntries(own().map((l, i) => [LEADS[l], { x: sig[info.leads.indexOf(l)], k: i }]));
+  if (s.I && s.II) {
+    const f = g => ({ x: Float32Array.from(s.I.x, (v, i) => g(v, s.II.x[i])), k: -1 });
+    s.III = f((a, b) => b - a); s.aVR = f((a, b) => -(a + b) / 2); s.aVL = f((a, b) => a - b / 2); s.aVF = f((a, b) => b - a / 2);
+  }
+  return ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'].filter(n => s[n]).map(n => [n, s[n]]);
+}
+function draw() {
+  if (!sig) return;
+  const r = rows(), box = $('ecg'); box.className = r.length < 7 ? 'one' : ''; box.replaceChildren();
+  const C = cfg.classes.length, c = cfg.classes.indexOf(pick);
+  let top = 1e-6;
+  if (res) for (let i = c; i < res.map.length; i += C) top = Math.max(top, res.map[i]);
+  for (const [name, { x, k }] of r) {
+    const mid = Float32Array.from(x).sort()[500], d = document.createElement('div');
+    let heat = '';
+    if (why && res && k >= 0) for (let t = 0; t < 20; t++) {
+      const v = res.map[(k * 20 + t) * C + c] / top;
+      if (v > .15) heat += `<rect x="${t * 50}" y="0" width="50" height="3500" opacity="${(v * .45).toFixed(2)}"/>`;
+    }
+    d.className = 'lead';
+    d.innerHTML = `<svg viewBox="0 0 1000 3500" preserveAspectRatio="none" aria-hidden="true">${heat}<polyline points="${Array.from(x, (v, i) => i + ',' + Math.round(1900 - (v - mid))).join(' ')}"/></svg><b>${name}</b>`;
+    box.append(d);
+  }
+}
+function list() {
+  $('list').replaceChildren(...cfg.classes.map((c, i) => {
+    const p = res.probs[i], t = cfg.calibration[c].threshold_prob, b = document.createElement('button');
+    b.className = 'f' + (p >= t && c !== 'NORM' ? ' hit' : ''); b.id = 'f-' + c; b.setAttribute('aria-pressed', c === pick);
+    b.innerHTML = `<span>${cfg.names[c]}</span><span class="bar"><i style="width:${p * 100}%"></i><u style="left:${t * 100}%"></u></span><em>${p < .01 ? '<1' : p > .99 ? '>99' : Math.round(p * 100)}%</em>`;
+    b.onclick = () => { pick = c; list(); draw(); $('f-' + c).focus(); };
+    return b;
+  }));
+}
+function show(m) {
+  res = m;
+  const s = cfg.classes.map((c, i) => ({ c, p: m.probs[i], t: cfg.calibration[c].threshold_prob })).filter(o => o.c !== 'NORM');
+  const hit = s.filter(o => o.p >= o.t).sort((a, b) => b.p - a.p);
+  pick = hit.length ? hit[0].c : 'NORM';
+  const likely = hit.filter(o => o.p >= .5), low = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+  $('verdict').textContent = likely.length ? 'Likely: ' + likely.map(o => cfg.names[o.c]).map((n, i) => i ? low(n) : n).join(', ') + '.'
+    : hit.length ? 'Nothing is likely, but a doctor should check for: ' + hit.map(o => low(cfg.names[o.c])).join(', ') + '.' : 'No finding is above its alert level.';
+  $('truth').textContent = info.truth ? 'The hospital’s label: ' + info.truth + '.' : '';
+  $('note').textContent = (own().length < 8 ? 'The percentages and alert levels were set for 12 leads, so with fewer leads they are less reliable. ' : '') + `Read in ${(m.ms / 1000).toFixed(1)} seconds on this device.`;
+  $('cap').textContent = info.cap + ' Each large square is 0.2 seconds wide and 0.5 millivolts tall.';
+  list(); draw();
+}
+function run() {
+  res = null; draw(); $('verdict').textContent = 'Reading…';
+  worker.postMessage({ id: ++job, sig: own().map(l => sig[info.leads.indexOf(l)]), leads: own() });
+}
+function load(i) {
+  const s = samples[i];
+  sig = s.signal.map(a => Float32Array.from(a)); info = { leads: [...LEADS.keys()], truth: s.truth, cap: s.caption };
+  run();
+}
+function setMode(m) { mode = m; $('m12').setAttribute('aria-pressed', m === 12); $('m1').setAttribute('aria-pressed', m === 1); if (sig) run(); }
+$('m12').onclick = () => setMode(12); $('m1').onclick = () => setMode(1);
+$('why').onclick = () => { why = !why; $('why').setAttribute('aria-pressed', why); draw(); };
+$('sample').onchange = e => { if (e.target.value !== 'own') load(+e.target.value); };
+$('csv').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const lines = (await f.text()).trim().split(/\r?\n/), head = lines[0].split(/[,;\t]/).map(h => h.trim().replace(/"/g, '').toUpperCase()), fs = +$('fs').value;
+    const cols = LEADS.map((l, i) => [i, head.indexOf(l)]).filter(c => c[1] >= 0);
+    if (!cols.length || !cols.some(c => c[0] === 0) && mode === 1) throw 'The first row must name the leads, for example I or V1.';
+    const data = lines.slice(1).map(l => l.split(/[,;\t]/).map(Number));
+    if (data.length < fs * 10) throw `That is ${(data.length / fs).toFixed(1)} seconds. At least 10 are needed.`;
+    const step = fs / 100;
+    const out = cols.map(([, c]) => Float32Array.from({ length: 1000 }, (_, i) => {   // average the samples inside each 10 ms
+      let s = 0, n = 0; for (let j = Math.floor(i * step); j < Math.max((i + 1) * step, Math.floor(i * step) + 1); j++) { s += data[j][c]; n++; } return s / n * 1000; }));
+    if (out.some(a => a.some(v => !isFinite(v)))) throw 'Some values are missing or are not numbers.';
+    sig = out; info = { leads: cols.map(c => c[0]), truth: '', cap: f.name + '.' };
+    if (![...$('sample').options].some(o => o.value === 'own')) $('sample').add(new Option('Your file', 'own'));
+    $('sample').value = 'own'; run();
+  } catch (x) { $('verdict').textContent = typeof x === 'string' ? x : 'This file could not be read as a CSV.'; }
+  e.target.value = '';
+};
+(async () => {
+  const get = async f => { const r = await fetch(f); if (!r.ok) throw f; return r; };
+  const [c, index, s, bin] = await Promise.all([get('config.json').then(r => r.json()), get('nabda.index.json').then(r => r.json()), get('samples.json').then(r => r.json()),
+    get('weights.json').then(async r => {
+      const rd = r.body.getReader(), parts = []; let n = 0;
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; $('cap').textContent = `Loading the network: ${(n / 1e6).toFixed(1)} MB`; }
+      return Uint8Array.from(atob(JSON.parse(await new Blob(parts).text())[0]), c => c.charCodeAt(0)).buffer;
+    })]);
+  cfg = c; samples = s;
+  $('mh').textContent = cfg.metrics.title;
+  $('metrics').innerHTML = cfg.metrics.items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  worker = new Worker('worker.js');
+  worker.onmessage = ({ data }) => { if (data.id === job) show(data); };
+  worker.onerror = () => { $('verdict').textContent = 'The network could not start in this browser.'; };
+  worker.postMessage({ index, buffer: bin, config: cfg });
+  samples.forEach((x, i) => $('sample').add(new Option(x.title, i)));
+  load(0);
+})().catch(f => { $('cap').textContent = 'A file did not load: ' + f + '. Reload the page to try again.'; });
+}
+</script></body></html>
